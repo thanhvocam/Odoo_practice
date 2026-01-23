@@ -8,11 +8,7 @@
     """,
     'author': 'Student',
     'category': 'Operations',
-    'depends': [
-        'base',        
-        'product',     
-        'stock',      
-    ],
+    'depends': ['base'],
     'data': [
         'security/ir.model.access.csv',
         'views/subcontract_order_views.xml',
