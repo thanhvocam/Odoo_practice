@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- SUBCONTRACT ORDER -->
+    <menuitem
+        id="menu_subcontract_order"
+        name="Gia công thành phẩm"
+        parent="purchase.menu_procurement_management"
+        action="action_subcontract_order"
+        sequence="50"
+    />
+
+</odoo>

@@ -6,14 +6,13 @@
     Module custom dùng để quản lý:
     - Đơn gia công (subcontract.order)
     """,
-    'author': 'Student',
-    'category': 'Operations',
-    'depends': ['base'],
+    'depends': ['base', 'product', 'stock', 'uom', 'purchase'],
     'data': [
         'security/ir.model.access.csv',
         'views/subcontract_order_views.xml',
+        'views/subcontract_order_line_views.xml',
+        'views/subcontract_menu.xml',
     ],
-    'installable': True,
     'application': True,
     'license': 'LGPL-3',
 }

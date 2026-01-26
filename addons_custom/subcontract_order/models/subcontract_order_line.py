@@ -35,7 +35,7 @@ class SubcontractOrderLine(models.Model):
         required=True,
     )
 
-    monetaty_value = fields.Monetary(
+    monetary_value = fields.Monetary(
         string='Đơn giá',
         required=True,
     )
@@ -45,3 +45,31 @@ class SubcontractOrderLine(models.Model):
         compute='_compute_total_amount',
         store=True
     )
+
+    state = fields.Selection(
+        [
+            ('draft', 'Nháp'),
+            ('subcontract', 'Đơn gia công'),
+            ('wait_tpmh', 'Chờ TPMH duyệt'),
+            ('wait_cfo', 'Chờ GĐTC duyệt'),
+            ('wait_ceo', 'Chờ TGĐ duyệt'),
+            ('reject', 'Từ chối'),
+            ('cancel', 'Huỷ'),
+            ('done', 'Hoàn thành'),
+        ],
+        string='Trạng thái',
+        default='draft',
+        tracking=True
+    )
+
+    currency_id = fields.Many2one(
+        'res.currency',
+        related='subcontract_order_id.currency_id',
+        store=True,
+        readonly=True
+    )
+
+    @api.depends('quantity', 'monetary_value')
+    def _compute_total_amount(self):
+        for line in self:
+            line.total_amount = line.quantity * line.monetary_value

@@ -46,12 +46,6 @@ class SubcontractOrder(models.Model):
         readonly=True
     )
 
-    currency_id = fields.Many2one(
-        'res.currency',
-        default=lambda self: self.env.company.currency_id,
-        required=True
-    )
-
     amount_total = fields.Monetary(
         string='Tổng tiền',
         compute='_compute_amount_total',
@@ -60,16 +54,17 @@ class SubcontractOrder(models.Model):
 
     line_ids = fields.One2many(
         'subcontract.order.line',
+        'subcontract_order_id',
         string='Dòng gia công'
     )
 
-    @api.depends(
-        'line_ids.amount_subtotal',
-        'material_line_ids.amount_subtotal'
+    currency_id = fields.Many2one(
+        'res.currency',
+        default=lambda self: self.env.company.currency_id,
+        required=True
     )
+
+    @api.depends('line_ids.total_amount')
     def _compute_amount_total(self):
         for order in self:
-            order.amount_total = (
-                sum(order.line_ids.mapped('amount_subtotal')) +
-                sum(order.material_line_ids.mapped('amount_subtotal'))
-            )
+            order.amount_total = sum(order.line_ids.mapped('total_amount'))
