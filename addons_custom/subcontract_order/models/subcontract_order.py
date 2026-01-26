@@ -4,28 +4,7 @@ class SubcontractOrder(models.Model):
     _name = 'subcontract.order'
     _description = 'Subcontract Order'
 
-    name = fields.Char(
-        string='Reference',
-        required=True,
-        copy=False,
-        default='New'
-    )
-
-    state = fields.Selection(
-        [
-            ('draft', 'Nháp'),
-            ('order', 'Đơn gia công'),
-            ('tpmh', 'Chờ TPMH duyệt'),
-            ('cfo', 'Chờ GĐTC duyệt'),
-            ('ceo', 'Chờ TGĐ duyệt'),
-            ('reject', 'Từ chối'),
-            ('cancel', 'Huỷ'),
-            ('done', 'Hoàn thành'),
-        ],
-        string='Trạng thái',
-        default='draft',
-        tracking=True
-    )
+    name = fields.Char(required=True)
     
     partner_id = fields.Many2one(
         'res.partner',
@@ -81,16 +60,8 @@ class SubcontractOrder(models.Model):
 
     line_ids = fields.One2many(
         'subcontract.order.line',
-        'subcontract_order_id',
         string='Dòng gia công'
     )
-
-    material_line_ids = fields.One2many(
-        'subcontract.material.order.line',
-        'subcontract_material_order_id',
-        string='Dòng NVL'
-    )
-
 
     @api.depends(
         'line_ids.amount_subtotal',
