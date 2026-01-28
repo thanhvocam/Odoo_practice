@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- LIST VIEW  -->
+    <record id="view_subcontract_order_line_list" model="ir.ui.view">
+        <field name="name">subcontract.order.line.list</field>
+        <field name="model">subcontract.order.line</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="service_type_id"/>
+                <field name="product_id"/>
+                <field name="measurement_id"/>
+                <field name="quantity"/>
+                <field name="monetary_value"/>
+                <field name="total_amount" readonly="1"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_subcontract_order_line_form" model="ir.ui.view">
+        <field name="name">subcontract.order.line.form</field>
+        <field name="model">subcontract.order.line</field>
+        <field name="arch" type="xml">
+            <form string=" gia công">
+
+                <!-- STATUS BAR -->
+                <header>
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,subcontract,wait_tpmh,wait_cfo,wait_ceo,done"/>
+                </header>
+
+                <sheet>
+
+                    <group>
+                        <group>
+                            <field name="subcontract_order_id" readonly="1"/>
+                            <field name="service_type_id"/>
+                            <field name="product_id"/>
+                        </group>
+
+                        <group>
+                            <field name="measurement_id"/>
+                            <field name="quantity"/>
+                            <field name="monetary_value"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="total_amount" readonly="1"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>
